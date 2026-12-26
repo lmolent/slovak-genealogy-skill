@@ -1,0 +1,39 @@
+{
+  "source_file": "01_processed_media/1892-03-14_krstny-list_Jan_Novak.jpg",
+  "relevant": true,
+  "confidence_score": 0.95,
+  "document_type": "krstný list",
+  "document_date": "1892-03-14",
+  "original_language": "latinčina",
+  "raw_transcription": "[doslovný prepis riadok po riadku, nečitateľné ako [nečitateľné]]",
+  "slovak_translation": "Preklad do modernej slovenčiny.",
+  "people": [
+    {
+      "raw_name": "Joannes Novak",
+      "normalized_name_sk": "Ján Novák",
+      "role": "hlavná osoba",
+      "birth_date_or_age": "1892-03-14",
+      "residence": "<Obec>",
+      "occupation": "",
+      "notes": "FIKTÍVNY PRÍKLAD — nahradiť overenými údajmi."
+    }
+  ],
+  "places": [
+    {
+      "raw_place": "<historický názov>",
+      "modern_place_sk": "<dnešný slovenský názov>",
+      "district_or_county": "<okres alebo historická župa>"
+    }
+  ],
+  "key_events": [
+    {
+      "event_type": "krst",
+      "date": "1892-03-14",
+      "place": "<Obec>",
+      "description": "Krst dieťaťa."
+    }
+  ],
+  "research_next_steps": [
+    "Hľadať sobáš otca v matrikách farnosti <Farnosť>."
+  ]
+}
