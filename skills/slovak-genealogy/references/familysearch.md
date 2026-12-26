@@ -59,7 +59,19 @@ python3 scripts/verify_downloads.py downloads/<fond>/
   raz obnov cookies, potom `BLOCKER`.
 - Žiadne ručné tile URL, žiadny viewer, žiadne hádanie ARK variantov.
 
-## 4. Katalógové vyhľadávanie
+## 4. Pracovná disciplína pri prehliadačoch
+
+- Max **1 snapshot na novú stránku** — žiadne dumpovanie
+  celého HTML; max **2–3 obrázky/snímky na prompt**.
+- Dlhý download bež **v popredí s explicitným timeoutom**
+  (napr. 30 min). Žiadne background `sleep`/polling slučky
+  na čakanie — overenie len jedným ohraničeným čakaním.
+- **Timebox:** krok dlhší ako 5 minút alebo 2 zlyhania →
+  STOP a vráť `BLOCKER: <presný dôvod>`. Žiadne retry-loopy
+  ani tiché čakanie. Rozbitý katalóg (500/404) ≠ rozbitý
+  DAS — pozri §3.
+
+## 5. Katalógové vyhľadávanie
 
 - Search URL parametre filtrovať až po nájdení záznamu
   (UI filter / textové pole), nie v URL — niektoré parametre

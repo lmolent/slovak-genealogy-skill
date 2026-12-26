@@ -19,6 +19,7 @@ Usage:
 """
 import argparse
 import json
+import re
 import os
 import sys
 import time
@@ -86,6 +87,12 @@ def main():
 
     os.makedirs(args.outdir, exist_ok=True)
     progress_path = os.path.join(args.outdir, "_progress.txt")
+    try:
+        if os.stat(args.token_file).st_mode & 0o077:
+            print(f"WARNING: {args.token_file} is group/other-accessible; "
+                  "chmod 600 it (token is a bearer credential).", file=sys.stderr)
+    except OSError:
+        pass
     token = open(args.token_file).read().strip()
 
     print(f"Fetching PID list for {args.doc_uuid} ...", flush=True)
@@ -106,6 +113,10 @@ def main():
     t0 = time.time()
 
     for idx, (n, pid, ptype) in enumerate(pages):
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", pid):
+            print(f"SKIP page {n}: unexpected pid {pid!r}", file=sys.stderr)
+            failed.append(n)
+            continue
         fname = f"{args.prefix}{n:0{args.pad}d}.jpg"
         out = os.path.join(args.outdir, fname)
         if is_valid_jpeg(out):

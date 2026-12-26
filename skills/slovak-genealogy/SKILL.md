@@ -46,6 +46,7 @@ postup je rovnaký pre Šumiac aj pre Košice — líši sa len obec, farnosť a
 | `references/italian-genealogy-sources.md` | Veneto / Friuli-Venezia Giulia: Portale Antenati, Friuli in Prin, Leva, BeWeB, SIUSA | taliansky pôvod |
 | `references/hungaricana-urbaria.md` | fond HU MNL OL E 156-a vs. Tereziánsky urbár; menné súpisy pred začiatkom matrík | pred rokom začiatku matriky |
 | `references/familysearch.md` | session/cookies, DAS APID-first, deep-zoom download, katalógové vyhľadávanie | FamilySearch |
+| `references/digitalne-zdroje-iiif.md` | ako sa dostať k full-res dátam: Hungaricana tile servis (AES), DIKDA Keycloak JWT, Slovakiana anonymný IIIF (placeholdery), Kramerius OCR, FS rebrík prístupov, HDR pás | downloady z digitálnych knižníc |
 | `references/sidelny-vyvoj.md` + `data-zdroje-geo.md` | retrogresívna rekonštrukcia obce: ZBGIS, ESKN, DMR 5.0, HOFM, III. vojenské mapovanie, kataster 1:2880 | pôvod jadra obce, kostol, cintoríny |
 | `references/exporty-a-organizacia.md` | priečinky, cp-pred-rm, pomenovanie, JSON (12 kľúčov), export do Gramps | organizácia vlastného archívu |
 
@@ -57,7 +58,10 @@ postup je rovnaký pre Šumiac aj pre Košice — líši sa len obec, farnosť a
 | `htr_tiebreak_crops.py` | deterministický Pass-2: crop neisté riadky (`confidence < 4`, `?`, `[nečitateľné]`). **Bez natvrdo zapísaných priezvisk** — cieľové priezviská len cez `--hit-re` od volajúceho |
 | `verify_downloads.py` | integrita / anti-stuck kontrola stiahnutých skenov |
 | `hungaricana_download.py` | full-res stránky z Hungaricana (ArcGIS tile servis) |
-| `dikda_iiif_download.py` | IIIF download z DIKDA/SNK |
+| `dikda_iiif_download.py` | IIIF download z DIKDA/SNK (Keycloak JWT, nie cookies) |
+| `slovakiana_iiif_download.py` | anonymný IIIF download zo Slovakiana (manifest, placeholdery < 5 KB = blank) |
+| `hdr_stitch.py` | hlavičkový pás (L11) sčítacieho hárka → jeden obrázok na HTR |
+| `ocr_monograph.py` | OCR vytlačenej monografie/kroniky (pdftoppm → tesseract `slk`) |
 | `fetch_deepzoom.py`, `fs_das_apids.py`, `fs_cookie_download.py` | FamilySearch deep-zoom: APID → full-res JPEG. Cookies len z lokálne exportovanej session, nikdy heslá |
 | `generate_research_plan.py` | ortografické varianty priezviska + URL/API ciele pre výskum |
 

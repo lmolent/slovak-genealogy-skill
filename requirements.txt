@@ -1,0 +1,4 @@
+# Only needed by the download/preprocessing scripts; the skill itself is markdown.
+# Install: pip install -r requirements.txt
+requests>=2.31
+Pillow>=10.0

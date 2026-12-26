@@ -53,3 +53,35 @@ Technický postup (`scripts/optimize_scan.py`, presné JSON kľúče, dávky) je
 - **Crop-space rule:** manuálne crop-y sa NEREŽUjú z `tile_XX.jpg` podľa plochých bbox z `lines.json` — `tile` label a bbox space nemusia sedieť (crop z nesprávneho tile = čierna snímka). Správny základ = full-space preprocessovaný obrázok stránky + cross-check s metadata `tile`/`tile_image`; pri pochybnosti použiť `scripts/htr_tiebreak_crops.py` s explicitným `--image` alebo tiles regenerovať v tom istom behu, čo `lines.json`.
 - Presný postup výrezu a popis `> **Dôkaz č. X:** …` si definuj vo svojom workflowe; skill ho neduplikuje;
 pri tvorbe výrezu vždy over čitateľnosť a žiadne citlivé údaje osôb mladších ako 100 rokov.
+
+## 6. Disciplíny prepisu (overené na reálnych zlyhaniach)
+
+- **Max 4 obrázky na jeden prompt** (hard limit vision modelov):
+  hustú matričnú stranu prepisuj s `--tiles 2` (= 2 tiles/strana),
+  jednu stranu naraz, jeden tile na jedno čítanie. Pri chybe
+  „At most 4 image(s)“ dávku nerozdeľuj opakovane — rozdeľ ju
+  na jednu stranu/tile a pokračuj od posledného zapísaného riadku.
+- **Bbox-space konzistencia:** ak je `bbox_space: "norm1000"`,
+  každá hodnota musí byť ≤ 1000. Pri tiles vždy nastav
+  `tile_image` (bbox je relatívny k nemu). Nikdy nemiešaj
+  pixelové hodnoty s norm1000 štítkom — tie-breaker by
+  crop rezal mimo riadok.
+- **Každá strana dostane vlastný prepis na disk, vždy** —
+  aj keď sa zdá byť duplicitnou rámom. Verdikt o duplicite
+  robí volajúci porovnaním dvoch zapísaných `.txt`, nie
+  vizuálny dohad. Chýbajúci `.txt`/`lines.json` = zlyhanie.
+- **Cross-page duplication check:** po viacstranovom behu
+  porovnaj `.txt` strán medzi sebou (diff po normalizácii
+  názvov súborov). Identické riadky + bbox na dvoch rôznych
+  rámcoch = druhá strana sa neprepisovala — prečítaj ju znova
+  z vlastných tiles.
+- **Multi-sample konsenzus (lokálny VLM):** pri teplote 0 je
+  rovnaký prompt deterministický, takže rôznorodosť získaj
+  **variantmi promptu** (doslovný / enumerácia všetkých
+  priezvisk / skeptický anti-halucinačný), nie teplotou.
+  Verdict: všetky súhlasia o hite → pozitívum; všetky o
+  nehitu → negatívum; **akýkoľvek nesúhlas → Pass-2**
+  (nestabilita = riziko halucinácie).
+- **Tesseract len na degradované stránky:** na normálny
+  rukopis z repliky tesseract reprodukuje mojibake originálu.
+  Čítaj tiles priamo (200–300 DPI render).

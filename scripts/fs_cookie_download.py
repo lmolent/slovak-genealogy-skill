@@ -142,11 +142,11 @@ def fetch_one(frame, apid, args, cookies):
 def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--cookies", default="/tmp/fs_cookies.txt")
+    p.add_argument("--cookies", required=True, help="explicit path to exported cookie file (never a shared /tmp default)")
     p.add_argument("--apid-map", default="apid_map.json")
     p.add_argument("--out-dir", default=".")
     p.add_argument("--prefix", default="img")
-    p.add_argument("--frames", default="590-602", help="e.g. 590-602 or 590,591,595")
+    p.add_argument("--frames", required=True, help="explicit range, e.g. 590-602 or 590,591,595")
     p.add_argument("--level", type=int, default=12)
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--skip-good", action="store_true")

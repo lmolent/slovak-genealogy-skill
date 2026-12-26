@@ -10,3 +10,10 @@ downloads/
 *.mp3
 .env
 *.log
+# Credentials / session material — never commit (see SECURITY.md)
+*_cookies.txt
+*_token.txt
+fs_cookies.txt
+token.txt
+*.token
+apid_map*.json

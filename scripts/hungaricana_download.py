@@ -27,6 +27,7 @@ import math
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -38,7 +39,10 @@ CDN = "https://static-cdn.hungaricana.hu"
 COLLECTION = "urberi"
 VIEWER = "https://archives.hungaricana.hu/hu/{collection}/view/{slug}/?document=1"
 TILE_SIZE = 512
-AES_KEY = b"dGhpcyBpcyBubyBr"  # 16 bytes, from arcimageview JS (Sc constructor)
+# PUBLIC client-side key shipped in Hungaricana's viewer JS (arcimageview,
+# "Sc" constructor) — NOT an auth credential, not secret. It only encrypts
+# tile coordinates (zoom/x/y) for the public tile CDN. See SECURITY.md.
+PUBLIC_CLIENT_KEY = b"dGhpcyBpcyBubyBr"  # 16 bytes
 
 # ---------------------------------------------------------------- AES-128 (ECB)
 SBOX = bytes.fromhex(
@@ -137,6 +141,10 @@ def get_files_url(slug: str, collection: str = COLLECTION) -> str:
 
 
 def get_image_list(files_url: str):
+    parsed = urllib.parse.urlparse(files_url)
+    if parsed.scheme != "https" or parsed.netloc not in (
+            "static-cdn.hungaricana.hu", "archives.hungaricana.hu"):
+        raise RuntimeError(f"refusing unexpected files_url host: {parsed.netloc!r}")
     return json.loads(http_get(files_url).decode("utf-8"))
 
 
@@ -151,7 +159,7 @@ def tile_url(path: str, file: str, zoom: int, x: int, y_url: int) -> str:
     s = f"{f % 100}|{zoom}|{x}|{y_url}"
     while len(s) % 16:
         s += "*"
-    w = _key_expansion(AES_KEY)
+    w = _key_expansion(PUBLIC_CLIENT_KEY)
     return f"{CDN}/tile/image/{p}/" + _aes_ecb(s.encode("utf-8"), w).hex()
 
 

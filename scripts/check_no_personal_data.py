@@ -28,6 +28,12 @@ PATTERNS = {
     "home_path": re.compile(r"/home/[A-Za-z0-9_.-]+/"),
     "cookie_value": re.compile(r"(?i)\b(fssessionid|tassessionid)\s*[:=]\s*[^\s;]{8,}"),
     "bearer_token": re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._-]{20,}"),
+    # JWTs (Keycloak / DIKDA) — header.payload.signature, header starts eyJ.
+    "jwt": re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"),
+    # Generic secret assignments with a quoted value (api_key = "..." etc.).
+    # Excludes flag names (--token-file) and file reads (token = open(...)).
+    "secret_assignment": re.compile(
+        r"""(?i)\b(api[_-]?key|secret|access[_-]?token|client[_-]?secret)\s*[:=]\s*["'][^"'\s]{8,}"""),
 }
 
 

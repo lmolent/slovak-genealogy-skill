@@ -30,13 +30,15 @@ Iní agenti (Claude Code, Cursor, …): skopíruj priečinok
 ## Obsah
 
 - `skills/slovak-genealogy/SKILL.md` — rozhodovací workflow
-- `skills/slovak-genealogy/references/` — 21 referencií (archívy, súpisy,
-  databázy, paleografia, HTR, SNP, právne limity, migrácia, sídelný vývoj, …)
+- `skills/slovak-genealogy/references/` — 22 referencií (archívy, súpisy,
+  databázy, paleografia, HTR, SNP, právne limity, migrácia, sídelný vývoj,
+  digitálne zdroje/IIIF, …)
 - `skills/slovak-genealogy/templates/` — karta dokumentu, profil osoby,
   JSON výťažok, SNP šablóna (všetko s fiktívnymi príkladmi)
-- `scripts/` — 10 deterministických skriptov (optimalizácia skenov,
-  Pass-2 tie-breaker, Hungaricana/DIKDA/FamilySearch downloady,
-  generátor výskumného plánu, kontrola súkromia)
+- `scripts/` — 13 deterministických skriptov (optimalizácia skenov,
+  Pass-2 tie-breaker, Hungaricana/DIKDA/Slovakiana/FamilySearch
+  downloady, OCR monografií, generátor výskumného plánu,
+  kontrola súkromia)
 - `scripts/check_no_personal_data.py` — kontrola pred pushom (heslá,
   tokeny, e-maily, domáce cesty, …)
 
@@ -125,6 +127,13 @@ archív DIAMO, s. p., Porta fontium (MNV/ONV Jáchymov),
 Kramerius (dobová tlač), Paměť národa (svedectvá), MNV
 rodnej obce (stavebné povolenia po návrate). Rodinná tradícia
 sa berie ako hypotéza, nie ako dôkaz.
+
+## Bezpečnosť
+
+Pozri [`SECURITY.md`](SECURITY.md): cookies/JWT sú bearer
+poverenia (len lokálne, `chmod 600`, nikdy do gitu), skripty
+neobsahujú heslá ani API kľúče a pred pushom sa spúšťa
+`scripts/check_no_personal_data.py`.
 
 ## Pred pushom
 
